@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nature Slideshow</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 { margin: 20px; }
+    .slideshow {
+      position: relative;
+      width: 90%;
+      max-width: 900px;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .slide.active { opacity: 1; }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .caption {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.5);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌲 Nature Slideshow 🌊</h1>
+  <div class="slideshow" id="slideshow"></div>
+
+  <script>
+    const slides = [
+      { src: "https://picsum.photos/id/1018/1600/900", caption: "Mountain lake at sunrise" },
+      { src: "https://picsum.photos/id/1021/1600/900", caption: "Forest trail in autumn" },
+      { src: "https://picsum.photos/id/1025/1600/900", caption: "Majestic eagle in flight" },
+      { src: "https://picsum.photos/id/1039/1600/900", caption: "Rolling green hills" },
+      { src: "https://picsum.photos/id/1043/1600/900", caption: "Ocean waves crashing" },
+      { src: "https://picsum.photos/id/1056/1600/900", caption: "Snowy mountain peaks" }
+    ];
+
+    const slideshow = document.getElementById("slideshow");
+    let index = 0;
+
+    // Build slides
+    slides.forEach((s, i) => {
+      const div = document.createElement("div");
+      div.className = "slide" + (i === 0 ? " active" : "");
+      const img = document.createElement("img");
+      img.src = s.src;
+      img.alt = s.caption;
+      const cap = document.createElement("div");
+      cap.className = "caption";
+      cap.textContent = s.caption;
+      div.appendChild(img);
+      div.appendChild(cap);
+      slideshow.appendChild(div);
+    });
+    const slideEls = [...document.querySelectorAll(".slide")];
+
+    function showSlide(i) {
+      slideEls.forEach((el, j) => el.classList.toggle("active", j === i));
+    }
+    function next() {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }
+
+    // Autoplay: change slide every 4 seconds
+    setInterval(next, 4000);
+  </script>
+</body>
+</html>
